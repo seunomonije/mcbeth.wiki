@@ -14,7 +14,7 @@ opam install dune-configurator
 sudo apt-get install libblas-dev liblapack-dev
 ```
 
-### MacOS
+#### MacOS
 
 It's recommended to use package manager [Homebrew](https://brew.sh/) to download dependencies that aren't reliant on Opam.
 Translating the quick start above, this looks like:
