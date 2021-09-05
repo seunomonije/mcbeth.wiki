@@ -1,6 +1,4 @@
 
-## Installation
-
 ### Quick Start
 
 #### Linux
