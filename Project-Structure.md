@@ -2,13 +2,13 @@ As mentioned in the above section, we used Dune to help build and test our proje
 
 # File Organization
 
-The project is currently split into three main folders: [backend](/mclang/backend), [lib](/mclang/lib), and [tests](/mclang/tests).
+The project is currently split into three main folders: [backend](/mcbeth/backend), [lib](/mcbeth/lib), and [debugging-tests](/mcbeth/tests).
 
-The [backend](/mclang/backend) directory contains the files in MCL's Backend library. More details on this library are discussed in the [Backend section of MCL Libraries](#backend).
+The [backend](/mcbeth/backend) directory contains the files in MCL's Backend library. More details on this library are discussed in the [Backend section of MCL Libraries](#backend).
 
-The [lib](/mclang/lib) directory contains the external libraries that MCL programs require in order to run. Details about these libraries are discussed in the [Libraries](#libraries) section below.
+The [lib](/mcbeth/lib) directory contains the external libraries that MCL programs require in order to run. Details about these libraries are discussed in the [Libraries](#libraries) section below.
 
-The [tests](/mclang/tests) directory contains various tests used during development. How to run these tests and create new tests are explained in the [Running Tests](#running-tests) section below.
+The [debugging-tests](/mcbeth/debugging-tests) directory contains various tests used during development. How to run these tests and create new tests are explained in the [Running Tests](#running-tests) section below.
 
 # Libraries
 
@@ -30,7 +30,7 @@ The Lacaml library is refered to as `lacaml` in dune files -- [dune file link](h
 
 ## Lacamlext
 
-[Lacamlext](/mclang/lib/lacamlext) is a custom-made library which extends the Lacaml library to include more functions. To use the the library, include `open Lacamlext;;` at the very beginning of any file which using the Lacaml module.
+[Lacamlext](/mcbeth/lib/lacamlext) is a custom-made library which extends the Lacaml library to include more functions. To use the the library, include `open Lacamlext;;` at the very beginning of any file which using the Lacaml module.
 
 ### Functions
 
@@ -58,7 +58,7 @@ The Lacaml library is refered to as `lacaml` in dune files -- [dune file link](h
 
 ## Complexenv (Cenv)
 
-[Complexenv](/mclang/lib/complexenv), or Cenv for short, is a custom-made external library to make the use of complex numbers easier in OCaml. Cenv contains new helpful functions and redefines arithmatic operators to use complex numbers instead of integers. It uses the complex numbers type `Complex.t` defined the OCaml standard library [Complex module](https://ocaml.org/api/Complex.html); this same type is [used in Lacaml](http://mmottl.github.io/lacaml/api/lacaml/Lacaml/Z/index.html#type-num_type).
+[Complexenv](/mcbeth/lib/complexenv), or Cenv for short, is a custom-made external library to make the use of complex numbers easier in OCaml. Cenv contains new helpful functions and redefines arithmatic operators to use complex numbers instead of integers. It uses the complex numbers type `Complex.t` defined the OCaml standard library [Complex module](https://ocaml.org/api/Complex.html); this same type is [used in Lacaml](http://mmottl.github.io/lacaml/api/lacaml/Lacaml/Z/index.html#type-num_type).
 
 ### Functions
 
@@ -77,11 +77,11 @@ The Lacaml library is refered to as `lacaml` in dune files -- [dune file link](h
 - Division (`x / y`)
 - Exponentiation (`x ** y`; "x to the power of y")
 
-The Cenv library is refered to as `cenv` in dune files -- [dune file link](/mclang/lib/complexenv/dune).
+The Cenv library is refered to as `cenv` in dune files -- [dune file link](/mcbeth/lib/complexenv/dune).
 
 ## Created Dune Libraries
 
-To ease development, two libraries are currently defined in the [main dune file](/mclang/dune) for the project. These libraries simply group other modules and libraries together.
+To ease development, two libraries are currently defined in the [main dune file](/mcbeth/dune) for the project. These libraries simply group other modules and libraries together.
 
 ### mcl
 
@@ -93,7 +93,7 @@ The `linalg` library groups the `lacaml` and `cenv` external libraries into one 
 
 # Test Cases
 
-We also use Dune to manage test cases via its `runtest` command and `tests` stanza. All tests are contained in subdirectories of the [tests](/mclang/tests) directory.
+We also use Dune to manage test cases via its `runtest` command and `tests` stanza. All tests are contained in subdirectories of the [tests](/mcbeth/tests) directory.
 
 ## Running Tests
 
@@ -128,13 +128,13 @@ The `libraries` field lists all libraries that running these tests depends on. I
 
 Say we wish to add the test "new_test" to some set of tests.
 
-If "new_test" is being added to an already created subset of tests, then paste the "new_test.ml" file in the desired subdirectory of [tests](/mclang/tests) and then add "new_test" to that subdirectory's dune file's `names` field. For example, the `names` field of the above example file would now be:
+If "new_test" is being added to an already created subset of tests, then paste the "new_test.ml" file in the desired subdirectory of [tests](/mcbeth/tests) and then add "new_test" to that subdirectory's dune file's `names` field. For example, the `names` field of the above example file would now be:
 
 ```
   (names example1 test1337 prog7 new_test)
 ```
 
-If "new_test" is the first test in a new subset of tests, then create a new subdirectory in [tests](/mclang/tests) and create a file based on the example file above. For the `names` field, just include "new_test":
+If "new_test" is the first test in a new subset of tests, then create a new subdirectory in [tests](/mcbeth/tests) and create a file based on the example file above. For the `names` field, just include "new_test":
 
 ```
   (names new_test)
@@ -144,8 +144,8 @@ If "new_test" is the first test in a new subset of tests, then create a new subd
 
 The following test case subsets are currently in the [tests](/mclang/tests) directory:
 
-- [la](/mclang/tests/la): linear algebra test cases
-- [wf](/mclang/tests/wf): test cases for the `well_formed` function in [backend/run.ml](/mclang/backend/run.ml)
-- [one](/mclang/tests/one): a single test case, [one.ml](/mclang/tests/one/one.ml), used for running quick tests
+- [la](/mcbeth/debugging-tests/la): linear algebra test cases
+- [wf](/mcbeth/debugging-tests/wf): test cases for the `well_formed` function in [backend/run.ml](/mcbeth/backend/run.ml)
+- [one](/mcbeth/debugging-tests/one): a single test case, [one.ml](/mcbeth/tests/one/one.ml), used for running quick tests
 
 TODO: add test cases within each subset
