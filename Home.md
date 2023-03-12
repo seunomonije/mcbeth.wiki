@@ -1,1 +1,1 @@
-[Brief Description of MCBeth]
+MCBeth is a measurement-based quantum computing language written in OCaml.
