@@ -2,13 +2,13 @@
 
 ## Backend
 
-The MCL Backend library is responsible for processing and running MCL programs; it also contains the data types used when writing MCL programs. The [backend](/mclang/backend) directory contains all of the files used in the library. Each file defines a module within the Backend library; each module contains functions available for use when creating and testing MCL programs. Each `.ml` file has a corresponding `.mli` file which lists the functions in the `.ml` file available for use outside of the `.ml` file.
+The MCBeth Backend library is responsible for processing and running MCBeth programs; it also contains the data types used when writing MCBeth programs. The [backend](/mcbeth/backend) directory contains all of the files used in the library. Each file defines a module within the Backend library; each module contains functions available for use when creating and testing MCBeth programs. Each `.ml` file has a corresponding `.mli` file which lists the functions in the `.ml` file available for use outside of the `.ml` file.
 
 ### Files List
 
-- [types.mli](/mclang/backend/types.mli): contains the data type definitions used to write MCL programs
-- [run.ml](/mclang/backend/run.ml): contains the functions used to process MCL programs
-- [presets.ml](/mclang/backend/presets.ml): contains functions which can be used to help write common quantun algorithms
+- [types.mli](/mcbeth/backend/types.mli): contains the data type definitions used to write MCBeth programs
+- [run.ml](/mcbeth/backend/run.ml): contains the functions used to process MCBeth programs
+- [utils.ml](/mcbeth/backend/utils.ml): contains functions which can be used to help write common quantum algorithms
 
 ### Modules
 
@@ -32,7 +32,7 @@ The MCL Backend library is responsible for processing and running MCL programs; 
 - `val eval : prog -> bool list`<br>
   This function runs a program by executing each instruction while keeping track of the resulting qubit states. It returns a list of booleans corresponding to the final measured states of each qubit; `true` for 1 and `false` for 0.
 
-#### Presets
+#### Utils
 
 TODO
 
@@ -82,4 +82,4 @@ A program is valid, i.e., well formed, if it does not violate the following cons
 
 ### Compiling Programs
 
-To compile a program as an executable, put the written program in [main.ml](/mclang/main.ml) and run `dune build main.exe`. To then run the compiled program, run `dune exec ./main.exe`.
+To compile a program as an executable, put the written program in [main.ml](/mcbeth/main.ml) and run `dune build main.exe`. To then run the compiled program, run `dune exec ./main.exe`.
